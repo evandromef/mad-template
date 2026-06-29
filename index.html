@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAD — Meus Ativos Digitais | Portal de Acesso</title>
+  <meta name="description" content="Acesse a plataforma MAD (Meus Ativos Digitais) para gerenciar sua carteira de Ações e Fundos Imobiliários com precisão orbital e análises em tempo real.">
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Space Grotesk for Headings, Inter for Body and Monospace for Telemetry -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#000000',
+            'bg-secondary': '#08080a',
+            'text-muted': '#8e8e93',
+            'text-dim': '#48484a',
+            'border-color': 'rgba(255, 255, 255, 0.12)',
+            'border-hover': 'rgba(255, 255, 255, 0.35)',
+            'accent-green': '#34c759',
+            'accent-red': '#ff453a',
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Core Animations and Effects -->
+  <style type="text/css">
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 0.3; box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.4); }
+      50% { opacity: 1; box-shadow: 0 0 8px 3px rgba(52, 199, 89, 0.4); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .zoom-bg {
+      transition: transform 10s ease;
+    }
+    .zoom-bg:hover {
+      transform: scale(1.05);
+    }
+    .spin-loader {
+      animation: spin 0.6s linear infinite;
+    }
+    .pulse-green {
+      animation: pulseGreen 1.6s infinite ease-in-out;
+    }
+    
+    /* Glow text-shadows representing SpaceX telemetry design */
+    .text-glow-green {
+      text-shadow: 0 0 8px rgba(52, 199, 89, 0.4);
+    }
+    .text-glow-red {
+      text-shadow: 0 0 8px rgba(255, 69, 58, 0.4);
+    }
+    
+    /* Error state and Loader triggers linked to JS classes */
+    .has-error input {
+      border-bottom-color: #ff453a !important;
+    }
+    .has-error label {
+      color: #ff453a !important;
+    }
+    .has-error .error-msg {
+      display: block !important;
+    }
+    .is-loading .btn-loader-spinner {
+      display: inline-block !important;
+    }
+  </style>
+</head>
+<body class="bg-bg-primary text-white font-body min-h-screen overflow-x-hidden antialiased flex">
+  <main class="w-screen min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Left Section: Branding & Real-time Indices (SpaceX Style) -->
+    <section class="relative flex-1 lg:flex-[1_1_58%] xl:flex-[1_1_50%] flex flex-col justify-between p-10 lg:p-16 xl:pl-24 overflow-hidden min-h-[40vh] lg:min-h-screen" aria-label="Informações sobre o sistema">
+      <div class="panel-background zoom-bg absolute top-0 left-0 w-full h-full bg-center bg-cover bg-no-repeat z-0" style="background-image: url('assets/images/spacex_launch_bg.jpg');"></div>
+      <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-black/75 to-black/92 z-10"></div>
+      
+      <header class="relative z-20 logo-container">
+        <a href="#" class="inline-flex items-center gap-3 no-underline">
+          <span class="font-heading text-2xl font-bold tracking-[0.35em] text-white leading-none">MAD</span>
+        </a>
+      </header>
+      
+      <div class="relative z-20 max-w-[580px] my-auto animate-fade-in">
+        <p class="font-heading text-[11px] font-semibold tracking-[0.25em] text-text-muted mb-5">SISTEMA ORBITAL DE FINANÇAS</p>
+        <h1 class="font-heading text-3xl lg:text-44px lg:leading-tight font-bold tracking-wide mb-6">MEUS ATIVOS DIGITAIS</h1>
+        <p class="text-[15px] font-light text-[#c7c7cc] leading-relaxed mb-12">Substitua planilhas manuais por uma ferramenta estruturada para centralizar o controle de Ações e FIIs. Acompanhe seu patrimônio, registre operações e analise sua carteira em um só lugar.</p>
+        
+        <div class="hidden lg:block bg-black/70 backdrop-blur-md border border-border-color shadow-[0_16px_40px_rgba(0,0,0,0.55)] p-6">
+          <ul class="list-none" role="list">
+            <li class="pb-6 mb-6 border-b border-white/10">
+              <div>
+                <h2 class="font-heading text-sm lg:text-base font-semibold tracking-[0.12em] text-white mb-2">REGISTRO DE OPERAÇÕES</h2>
+                <p class="text-sm font-light text-[#d1d1d6] leading-relaxed">Controle compras, vendas e eventos corporativos (como desdobramentos e grupamentos) sem planilhas manuais propensas a erros.</p>
+              </div>
+            </li>
+            <li class="pb-6 mb-6 border-b border-white/10">
+              <div>
+                <h2 class="font-heading text-sm lg:text-base font-semibold tracking-[0.12em] text-white mb-2">HISTÓRICO DE PROVENTOS</h2>
+                <p class="text-sm font-light text-[#d1d1d6] leading-relaxed">Acesse um histórico centralizado e unificado de dividendos, JCP e rendimentos mensais de Fundos Imobiliários.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h2 class="font-heading text-sm lg:text-base font-semibold tracking-[0.12em] text-white mb-2">ACOMPANHAMENTO PATRIMONIAL</h2>
+                <p class="text-sm font-light text-[#d1d1d6] leading-relaxed">Acesse dashboards com visibilidade completa sobre o custo total, rentabilidade histórica e a posição consolidada da sua carteira.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <footer class="relative z-20 hidden lg:flex w-full max-w-[580px] gap-14 lg:mt-8 bg-black/70 backdrop-blur-md border border-border-color shadow-[0_16px_40px_rgba(0,0,0,0.55)] p-6">
+        <div class="flex flex-col gap-1.5">
+          <span class="font-heading text-[9px] font-semibold tracking-[0.2em] text-[#c7c7cc]">IBOVESPA</span>
+          <span class="font-mono text-xs font-bold tracking-wider text-accent-green text-glow-green flex items-center gap-1.5" id="ibovespa-val">
+            119.532 <span class="text-[9px] font-heading font-medium ml-1.5 opacity-85 percent">+0.42%</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="font-heading text-[9px] font-semibold tracking-[0.2em] text-[#c7c7cc]">IFIX</span>
+          <span class="font-mono text-xs font-bold tracking-wider text-accent-green text-glow-green flex items-center gap-1.5" id="ifix-val">
+            3.382 <span class="text-[9px] font-heading font-medium ml-1.5 opacity-85 percent">+0.15%</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="font-heading text-[9px] font-semibold tracking-[0.2em] text-[#c7c7cc]">DÓLAR</span>
+          <span class="font-mono text-xs font-bold tracking-wider text-accent-red text-glow-red flex items-center gap-1.5" id="dolar-val">
+            R$ 5,42 <span class="text-[9px] font-heading font-medium ml-1.5 opacity-85 percent">-0.28%</span>
+          </span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Right Section: Secure Authentication Form -->
+    <section class="flex-none lg:flex-[0_0_42%] xl:flex-[0_0_50%] bg-bg-secondary border-t lg:border-t-0 lg:border-l border-border-color p-10 lg:p-16 flex flex-col justify-between overflow-y-auto" aria-label="Formulário de acesso">
+      <div class="w-full max-w-[420px] mx-auto my-auto animate-fade-in">
+        <div class="mb-10">
+          <h2 class="font-heading text-2xl font-normal tracking-[0.15em] mb-2">MAD</h2>
+          <p class="text-[13px] text-text-muted font-light">Acesse sua conta para acompanhar e gerenciar seus ativos.</p>
+        </div>
+        
+        <form id="login-form" class="flex flex-col" novalidate>
+          <div class="input-field-group relative mb-8">
+            <input type="email" id="email-address" required placeholder=" " autocomplete="email" class="peer w-full py-3 bg-transparent border-b border-border-color text-white font-body text-base outline-none focus:border-white transition-colors duration-300">
+            <label for="email-address" class="absolute left-0 top-3 text-white font-heading text-[10px] tracking-widest uppercase pointer-events-none transition-all duration-300 origin-left transform -translate-y-6 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:text-text-muted peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-white">Endereço de E-mail</label>
+            <span class="input-bar absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-500 peer-focus:w-full"></span>
+            <div class="error-msg hidden text-[11px] text-accent-red mt-1.5 font-body" id="email-error" role="alert">Insira um e-mail válido</div>
+          </div>
+          
+          <div class="input-field-group relative mb-8">
+            <div class="relative w-full">
+              <input type="password" id="password-field" required placeholder=" " autocomplete="current-password" class="peer w-full py-3 pr-10 bg-transparent border-b border-border-color text-white font-body text-base outline-none focus:border-white transition-colors duration-300">
+              <label for="password-field" class="absolute left-0 top-3 text-white font-heading text-[10px] tracking-widest uppercase pointer-events-none transition-all duration-300 origin-left transform -translate-y-6 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:text-text-muted peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-white">Senha</label>
+              <span class="input-bar absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-500 peer-focus:w-full"></span>
+              <button type="button" id="btn-toggle-password" class="absolute right-0 top-2 bg-transparent border-none cursor-pointer text-text-muted flex items-center justify-center p-1 hover:text-white transition-colors duration-200 outline-none" aria-label="Mostrar senha">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-[18px] h-[18px] eye-icon">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+            <div class="error-msg hidden text-[11px] text-accent-red mt-1.5 font-body" id="password-error" role="alert">Sua senha deve conter pelo menos 6 caracteres</div>
+          </div>
+          
+          <div class="flex justify-between items-center mb-9">
+            <label class="flex items-center relative cursor-pointer select-none pl-[26px] hover:text-white group" for="remember-me-checkbox">
+              <input type="checkbox" id="remember-me-checkbox" class="absolute opacity-0 cursor-pointer h-0 w-0 peer">
+              <span class="checkmark absolute top-1/2 left-0 -translate-y-1/2 h-[15px] w-[15px] border border-border-color bg-transparent transition-all duration-200 peer-hover:border-border-hover peer-checked:border-white peer-checked:bg-white after:content-[''] after:absolute after:hidden after:left-[4px] after:top-[1px] after:w-[4px] after:height-[7px] after:border-r-2 after:border-b-2 after:border-bg-primary after:rotate-45 peer-checked:after:block"></span>
+              <span class="remember-label font-heading text-[11px] font-medium tracking-wide text-text-muted group-hover:text-white transition-colors duration-200">Manter conectado</span>
+            </label>
+            
+            <a href="#" class="font-heading text-[11px] font-medium tracking-[0.08em] text-text-muted no-underline border-b border-transparent pb-0.5 hover:text-white hover:border-white transition-all duration-200" id="forgot-password-link">RECUPERAR SENHA</a>
+          </div>
+          
+          <button type="submit" id="submit-login-btn" class="btn btn-primary-action flex items-center justify-center w-full py-4 px-6 font-heading text-xs font-semibold tracking-[0.16em] uppercase border border-white bg-transparent text-white transition-all duration-300 hover:bg-white hover:text-bg-primary disabled:pointer-events-none disabled:opacity-70">
+            <span class="btn-text">ENTRAR</span>
+            <span class="btn-loader-spinner hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full ml-3 spin-loader" aria-hidden="true"></span>
+          </button>
+          <div class="flex justify-center items-center gap-2 mt-5 font-heading text-[10px] tracking-[0.18em]">
+            <span class="text-text-dim">AINDA NÃO TEM ACESSO?</span>
+            <a href="#" class="text-white no-underline font-semibold border-b border-white pb-0.5 hover:border-transparent hover:text-text-muted transition-colors duration-200" id="register-link">CRIAR CONTA</a>
+          </div>
+        </form>
+
+        <!-- Simulated Telemetry Terminal during submission -->
+        <div class="console-box hidden mt-8 bg-[#040406] border border-border-color p-[18px] rounded-[1px] font-mono shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-500" id="terminal-console" aria-live="polite">
+          <div class="flex items-center gap-[10px] border-b border-white/5 pb-2.5 mb-3">
+            <span class="console-dot-green w-2 h-2 bg-accent-green rounded-full pulse-green"></span>
+            <span class="text-[10px] font-bold tracking-wider text-text-muted">MAD INTEGRATION CONSOLE</span>
+          </div>
+          <pre class="console-output text-[11px] text-[#a1a1aa] leading-relaxed max-h-[180px] overflow-y-auto whitespace-pre-wrap" id="terminal-output"></pre>
+        </div>
+      </div>
+      
+      <footer class="flex justify-between items-center font-heading text-[9px] tracking-wider text-text-dim border-t border-border-color pt-6 mt-10 lg:mt-20">
+        <p class="copyright">&copy; 2026 MAD - MEUS ATIVOS DIGITAIS. ALL RIGHTS RESERVED.</p>
+        <div class="footer-links flex items-center">
+          <a href="#" class="text-text-dim no-underline hover:text-text-muted transition-colors duration-200">POLÍTICA DE PRIVACIDADE</a>
+          <span class="mx-2" aria-hidden="true">/</span>
+          <a href="#" class="text-text-dim no-underline hover:text-text-muted transition-colors duration-200">TERMOS DE USO</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>

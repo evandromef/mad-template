@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAD — Dashboard</title>
+  <meta name="description" content="Dashboard demonstrativo da carteira de investimentos MAD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-primary': '#000000', 'bg-secondary': '#08080a', 'text-muted': '#8e8e93',
+            'text-dim': '#48484a', 'border-color': 'rgba(255, 255, 255, 0.12)',
+            'border-hover': 'rgba(255, 255, 255, 0.35)', 'accent-green': '#34c759', 'accent-red': '#ff453a'
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-bg-primary font-body text-white antialiased">
+  <a href="#conteudo-principal" class="absolute left-4 top-4 z-50 -translate-y-20 border border-white bg-black px-4 py-2 font-heading text-xs tracking-widest focus:translate-y-0">PULAR PARA O CONTEÚDO</a>
+
+  <header class="border-b border-border-color">
+    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8 lg:px-12">
+      <a href="dashboard.html" class="font-heading text-2xl font-bold tracking-[0.32em]" aria-label="MAD, ir para o dashboard">MAD</a>
+      <nav aria-label="Navegação principal" class="order-3 w-full overflow-x-auto overflow-y-hidden lg:order-none lg:w-auto">
+        <ul class="flex min-w-max items-center gap-6 font-heading text-[10px] font-medium tracking-[0.16em] text-text-muted">
+          <li><a href="dashboard.html" aria-current="page" class="border-b border-white pb-2 text-white">DASHBOARD</a></li>
+          <li><a href="#posicoes" class="border-b border-transparent pb-2 transition hover:border-white hover:text-white">CARTEIRA</a></li>
+          <li><a href="#" class="border-b border-transparent pb-2 transition hover:border-white hover:text-white">ATIVOS</a></li>
+          <li><a href="#" class="border-b border-transparent pb-2 transition hover:border-white hover:text-white">OPERAÇÕES</a></li>
+          <li><a href="#" class="border-b border-transparent pb-2 transition hover:border-white hover:text-white">EVENTOS</a></li>
+          <li><a href="#proventos" class="border-b border-transparent pb-2 transition hover:border-white hover:text-white">PROVENTOS</a></li>
+        </ul>
+      </nav>
+      <button id="user-menu" type="button" class="font-heading text-[10px] tracking-[0.14em] text-text-muted transition hover:text-white" aria-label="Abrir opções do usuário">EVANDRO / ⌄</button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="mx-auto max-w-[1600px] px-5 py-9 sm:px-8 lg:px-12 lg:py-12">
+    <section aria-labelledby="dashboard-title" class="border-b border-border-color pb-8">
+      <div class="flex flex-col justify-between gap-7 xl:flex-row xl:items-end">
+        <div>
+          <p class="mb-3 font-heading text-[10px] font-medium tracking-[0.22em] text-text-muted">CENTRAL DE CONTROLE / 23 JUN 2026</p>
+          <h1 id="dashboard-title" class="font-heading text-3xl font-medium tracking-[0.08em] sm:text-4xl">VISÃO GERAL DA CARTEIRA</h1>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <label for="portfolio-select" class="font-heading text-[10px] tracking-[0.16em] text-text-muted">EXIBIR</label>
+          <select id="portfolio-select" class="min-w-56 border border-border-color bg-bg-secondary px-4 py-3 font-heading text-xs tracking-[0.12em] text-white outline-none transition focus:border-white">
+            <option value="principal">CARTEIRA PRINCIPAL</option>
+            <option value="consolidada">VISÃO CONSOLIDADA</option>
+          </select>
+          <button id="refresh-quotes" type="button" class="border border-white px-5 py-3 font-heading text-[10px] font-semibold tracking-[0.16em] transition hover:bg-white hover:text-bg-primary">ATUALIZAR COTAÇÕES</button>
+        </div>
+      </div>
+      <p id="quote-status" class="mt-5 font-mono text-[11px] text-text-muted" aria-live="polite"><span class="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent-green"></span>COTAÇÕES ATUALIZADAS EM 23/06/2026 ÀS 18:05</p>
+    </section>
+
+    <section class="grid border-b border-border-color sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores principais">
+      <article class="border-b border-border-color py-7 sm:border-r sm:px-6 xl:border-b-0 xl:first:pl-0">
+        <p class="font-heading text-[10px] tracking-[0.18em] text-text-muted">PATRIMÔNIO TOTAL</p>
+        <p class="mt-3 font-mono text-2xl tracking-tight sm:text-3xl" data-value="patrimony">R$ 186.540,72</p>
+        <p class="mt-2 font-mono text-xs text-text-muted" data-value="positions">8 POSIÇÕES ATIVAS</p>
+      </article>
+      <article class="border-b border-border-color py-7 sm:px-6 xl:border-b-0 xl:border-r">
+        <p class="font-heading text-[10px] tracking-[0.18em] text-text-muted">RENTABILIDADE TOTAL</p>
+        <p class="mt-3 font-mono text-2xl tracking-tight text-accent-green sm:text-3xl" data-value="return">+R$ 24.892,18</p>
+        <p class="mt-2 font-mono text-xs text-accent-green" data-value="return-rate">+15,40%</p>
+      </article>
+      <article class="border-b border-border-color py-7 sm:border-r sm:px-6 xl:border-b-0">
+        <p class="font-heading text-[10px] tracking-[0.18em] text-text-muted">PROVENTOS NO MÊS</p>
+        <p class="mt-3 font-mono text-2xl tracking-tight sm:text-3xl" data-value="income">R$ 1.248,36</p>
+        <p class="mt-2 font-mono text-xs text-text-muted">JUNHO / 2026</p>
+      </article>
+      <article class="py-7 sm:px-6 xl:pr-0">
+        <p class="font-heading text-[10px] tracking-[0.18em] text-text-muted">MAIOR POSIÇÃO</p>
+        <p class="mt-3 font-mono text-2xl tracking-tight sm:text-3xl" data-value="largest">VALE3</p>
+        <p class="mt-2 font-mono text-xs text-text-muted" data-value="largest-detail">18,65% DA CARTEIRA</p>
+      </article>
+    </section>
+
+    <section class="flex flex-wrap gap-3 py-7" aria-label="Ações rápidas">
+      <button type="button" data-action="Nova operação" class="border border-white px-5 py-3 font-heading text-[10px] font-semibold tracking-[0.16em] transition hover:bg-white hover:text-bg-primary">NOVA OPERAÇÃO</button>
+      <button type="button" data-action="Cadastrar ativo" class="border border-border-color bg-white/[0.02] px-5 py-3 font-heading text-[10px] tracking-[0.16em] transition hover:border-white hover:bg-white/[0.08]">CADASTRAR ATIVO</button>
+      <button type="button" data-action="Registrar provento" class="border border-border-color bg-white/[0.02] px-5 py-3 font-heading text-[10px] tracking-[0.16em] transition hover:border-white hover:bg-white/[0.08]">REGISTRAR PROVENTO</button>
+      <button type="button" data-action="Registrar evento corporativo" class="border border-border-color bg-white/[0.02] px-5 py-3 font-heading text-[10px] tracking-[0.16em] transition hover:border-white hover:bg-white/[0.08]">REGISTRAR EVENTO</button>
+    </section>
+
+    <section class="grid gap-10 border-t border-border-color pt-10 xl:grid-cols-2" aria-label="Análises da carteira">
+      <article class="min-w-0">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div><p class="font-heading text-[10px] tracking-[0.2em] text-text-muted">HISTÓRICO</p><h2 class="mt-2 font-heading text-xl tracking-[0.08em]">EVOLUÇÃO PATRIMONIAL</h2></div>
+          <div class="flex gap-1" aria-label="Filtro de período"><button data-period="6 meses" class="period-filter border border-white px-3 py-2 font-heading text-[9px] tracking-widest">6M</button><button data-period="12 meses" class="period-filter border border-border-color px-3 py-2 font-heading text-[9px] tracking-widest text-text-muted">12M</button><button data-period="Todo o período" class="period-filter border border-border-color px-3 py-2 font-heading text-[9px] tracking-widest text-text-muted">TUDO</button></div>
+        </div>
+        <div class="overflow-x-auto border border-border-color">
+          <table class="w-full text-left"><caption class="sr-only">Evolução do patrimônio nos últimos seis meses</caption><thead class="border-b border-border-color bg-white/[0.02] font-heading text-[9px] tracking-[0.16em] text-text-muted"><tr><th class="px-3 py-4 font-medium">PERÍODO</th><th class="px-3 py-4 text-right font-medium">VALOR INVESTIDO</th><th class="px-3 py-4 text-right font-medium">PATRIMÔNIO</th><th class="px-3 py-4 text-right font-medium">VARIAÇÃO (%)</th></tr></thead><tbody class="font-mono text-xs"><tr class="border-b border-border-color"><td class="px-3 py-4">JAN / 2026</td><td class="px-3 py-4 text-right">R$ 146.100,00</td><td class="px-3 py-4 text-right">R$ 161.435,80</td><td class="px-3 py-4 text-right text-accent-green">+10,50%</td></tr><tr class="border-b border-border-color"><td class="px-3 py-4">FEV / 2026</td><td class="px-3 py-4 text-right">R$ 150.300,00</td><td class="px-3 py-4 text-right">R$ 168.920,42</td><td class="px-3 py-4 text-right text-accent-green">+12,39%</td></tr><tr class="border-b border-border-color"><td class="px-3 py-4">MAR / 2026</td><td class="px-3 py-4 text-right">R$ 153.900,00</td><td class="px-3 py-4 text-right">R$ 171.806,25</td><td class="px-3 py-4 text-right text-accent-green">+11,64%</td></tr><tr class="border-b border-border-color"><td class="px-3 py-4">ABR / 2026</td><td class="px-3 py-4 text-right">R$ 156.700,00</td><td class="px-3 py-4 text-right">R$ 177.210,63</td><td class="px-3 py-4 text-right text-accent-green">+13,09%</td></tr><tr class="border-b border-border-color"><td class="px-3 py-4">MAI / 2026</td><td class="px-3 py-4 text-right">R$ 159.800,00</td><td class="px-3 py-4 text-right">R$ 181.936,17</td><td class="px-3 py-4 text-right text-accent-green">+13,85%</td></tr><tr><td class="px-3 py-4">JUN / 2026</td><td class="px-3 py-4 text-right">R$ 161.648,54</td><td class="px-3 py-4 text-right">R$ 186.540,72</td><td class="px-3 py-4 text-right text-accent-green">+15,40%</td></tr></tbody></table>
+        </div>
+        <div class="mt-4 flex min-h-32 items-center justify-center border border-dashed border-border-color bg-bg-secondary px-6 text-center"><p class="font-heading text-[10px] tracking-[0.18em] text-text-dim">GRÁFICO — EVOLUÇÃO DO PATRIMÔNIO / EM BREVE</p></div>
+      </article>
+
+      <article class="min-w-0">
+        <div class="mb-5"><p class="font-heading text-[10px] tracking-[0.2em] text-text-muted">COMPOSIÇÃO</p><h2 class="mt-2 font-heading text-xl tracking-[0.08em]">ALOCAÇÃO POR CLASSE</h2></div>
+        <div class="overflow-x-auto border border-border-color"><table class="w-full min-w-[520px] text-left"><caption class="sr-only">Alocação da carteira por classe de ativo</caption><thead class="border-b border-border-color bg-white/[0.02] font-heading text-[9px] tracking-[0.16em] text-text-muted"><tr><th class="px-5 py-4 font-medium">CLASSE</th><th class="px-5 py-4 text-right font-medium">ATIVOS</th><th class="px-5 py-4 text-right font-medium">VALOR DE MERCADO</th><th class="px-5 py-4 text-right font-medium">ALOCAÇÃO</th></tr></thead><tbody class="font-mono text-xs"><tr class="border-b border-border-color"><td class="px-5 py-5 font-bold">AÇÕES</td><td class="px-5 py-5 text-right">5</td><td class="px-5 py-5 text-right">R$ 119.456,78</td><td class="px-5 py-5 text-right">64,04%</td></tr><tr><td class="px-5 py-5 font-bold">FIIs</td><td class="px-5 py-5 text-right">3</td><td class="px-5 py-5 text-right">R$ 67.083,94</td><td class="px-5 py-5 text-right">35,96%</td></tr><tr class="border-t border-border-color bg-white/[0.02] font-bold"><td class="px-5 py-5">TOTAL</td><td class="px-5 py-5 text-right">8</td><td class="px-5 py-5 text-right">R$ 186.540,72</td><td class="px-5 py-5 text-right">100,00%</td></tr></tbody></table></div>
+        <div class="mt-4 flex min-h-32 items-center justify-center border border-dashed border-border-color bg-bg-secondary px-6 text-center"><p class="font-heading text-[10px] tracking-[0.18em] text-text-dim">GRÁFICO — DISTRIBUIÇÃO POR CLASSE / EM BREVE</p></div>
+      </article>
+    </section>
+
+    <section id="posicoes" class="border-t border-border-color pt-10 mt-10" aria-labelledby="positions-title">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4"><div><p class="font-heading text-[10px] tracking-[0.2em] text-text-muted">POSIÇÃO ATUAL</p><h2 id="positions-title" class="mt-2 font-heading text-xl tracking-[0.08em]">ALOCAÇÃO POR ATIVO</h2></div><div class="flex flex-wrap items-center gap-2"><span class="font-heading text-[9px] tracking-[0.16em] text-text-muted">TIPO</span><div class="flex gap-1" role="group" aria-label="Filtrar ativos por tipo"><button type="button" data-asset-filter="all" class="asset-filter border border-white px-3 py-2 font-heading text-[9px] tracking-widest">TODOS</button><button type="button" data-asset-filter="acao" class="asset-filter border border-border-color px-3 py-2 font-heading text-[9px] tracking-widest text-text-muted">AÇÕES</button><button type="button" data-asset-filter="fii" class="asset-filter border border-border-color px-3 py-2 font-heading text-[9px] tracking-widest text-text-muted">FIIs</button></div></div><a href="#" class="font-heading text-[10px] tracking-[0.16em] text-text-muted underline decoration-border-hover underline-offset-4 hover:text-white">VER CARTEIRA COMPLETA</a></div>
+      <div class="overflow-x-auto border border-border-color"><table class="w-full min-w-[1220px] text-left"><caption class="sr-only">Posições atuais da carteira por ativo</caption><thead class="border-b border-border-color bg-white/[0.02] font-heading text-[9px] tracking-[0.16em] text-text-muted"><tr><th class="px-5 py-4 font-medium">ATIVO</th><th class="px-5 py-4 font-medium">CLASSE</th><th class="px-5 py-4 text-right font-medium">QUANTIDADE</th><th class="px-5 py-4 text-right font-medium">VALOR INVESTIDO</th><th class="px-5 py-4 text-right font-medium">VALOR DE MERCADO</th><th class="px-5 py-4 text-right font-medium">COTAÇÃO</th><th class="px-5 py-4 text-right font-medium">LUCRO</th><th class="px-5 py-4 text-right font-medium">ALOCAÇÃO</th></tr></thead><tbody class="font-mono text-xs"><tr data-asset-type="acao" class="border-b border-border-color transition hover:bg-white/[0.03]"><td class="px-5 py-4"><a href="#" class="font-bold underline decoration-border-color underline-offset-4 hover:decoration-white">VALE3</a><span class="ml-3 font-body text-[11px] text-text-muted">Vale S.A.</span></td><td class="px-5 py-4">AÇÃO</td><td class="px-5 py-4 text-right">350</td><td class="px-5 py-4 text-right">R$ 28.320,00</td><td class="px-5 py-4 text-right">R$ 34.789,50</td><td class="px-5 py-4 text-right">R$ 99,40</td><td class="px-5 py-4 text-right text-accent-green">+R$ 6.469,50</td><td class="px-5 py-4 text-right">18,65%</td></tr><tr data-asset-type="acao" class="border-b border-border-color transition hover:bg-white/[0.03]"><td class="px-5 py-4"><a href="#" class="font-bold underline decoration-border-color underline-offset-4 hover:decoration-white">ITUB4</a><span class="ml-3 font-body text-[11px] text-text-muted">Itaú Unibanco</span></td><td class="px-5 py-4">AÇÃO</td><td class="px-5 py-4 text-right">800</td><td class="px-5 py-4 text-right">R$ 24.400,00</td><td class="px-5 py-4 text-right">R$ 29.248,00</td><td class="px-5 py-4 text-right">R$ 36,56</td><td class="px-5 py-4 text-right text-accent-green">+R$ 4.848,00</td><td class="px-5 py-4 text-right">15,68%</td></tr><tr data-asset-type="fii" class="border-b border-border-color transition hover:bg-white/[0.03]"><td class="px-5 py-4"><a href="#" class="font-bold underline decoration-border-color underline-offset-4 hover:decoration-white">HGLG11</a><span class="ml-3 font-body text-[11px] text-text-muted">CSHG Logística</span></td><td class="px-5 py-4">FII</td><td class="px-5 py-4 text-right">300</td><td class="px-5 py-4 text-right">R$ 23.400,00</td><td class="px-5 py-4 text-right">R$ 24.975,00</td><td class="px-5 py-4 text-right">R$ 83,25</td><td class="px-5 py-4 text-right text-accent-green">+R$ 1.575,00</td><td class="px-5 py-4 text-right">13,39%</td></tr><tr data-asset-type="acao"><td class="px-5 py-4"><a href="#" class="font-bold underline decoration-border-color underline-offset-4 hover:decoration-white">PETR4</a><span class="ml-3 font-body text-[11px] text-text-muted">Petrobras PN</span></td><td class="px-5 py-4">AÇÃO</td><td class="px-5 py-4 text-right">700</td><td class="px-5 py-4 text-right">R$ 24.150,00</td><td class="px-5 py-4 text-right">R$ 22.806,00</td><td class="px-5 py-4 text-right">R$ 32,58</td><td class="px-5 py-4 text-right text-accent-red">-R$ 1.344,00</td><td class="px-5 py-4 text-right">12,22%</td></tr></tbody></table></div>
+      <div class="mt-4 flex min-h-32 items-center justify-center border border-dashed border-border-color bg-bg-secondary px-6 text-center"><p class="font-heading text-[10px] tracking-[0.18em] text-text-dim">GRÁFICO — DISTRIBUIÇÃO POR ATIVO / EM BREVE</p></div>
+    </section>
+
+    <section id="proventos" class="border-t border-border-color pt-10 mt-10" aria-labelledby="income-title">
+      <div class="mb-5"><p class="font-heading text-[10px] tracking-[0.2em] text-text-muted">RECEBIMENTOS</p><h2 id="income-title" class="mt-2 font-heading text-xl tracking-[0.08em]">PROVENTOS MENSAIS</h2></div>
+      <div class="overflow-x-auto border border-border-color"><table class="w-full min-w-[760px] text-left"><caption class="sr-only">Proventos recebidos nos últimos seis meses</caption><thead class="border-b border-border-color bg-white/[0.02] font-heading text-[9px] tracking-[0.16em] text-text-muted"><tr><th class="px-5 py-4 font-medium">MÊS</th><th class="px-5 py-4 text-right font-medium">DIVIDENDOS</th><th class="px-5 py-4 text-right font-medium">JCP</th><th class="px-5 py-4 text-right font-medium">RENDIMENTOS FII</th><th class="px-5 py-4 text-right font-medium">TOTAL</th></tr></thead><tbody class="font-mono text-xs"><tr class="border-b border-border-color"><td class="px-5 py-4">JAN / 2026</td><td class="px-5 py-4 text-right">R$ 240,00</td><td class="px-5 py-4 text-right">R$ 0,00</td><td class="px-5 py-4 text-right">R$ 672,42</td><td class="px-5 py-4 text-right font-bold">R$ 912,42</td></tr><tr class="border-b border-border-color"><td class="px-5 py-4">FEV / 2026</td><td class="px-5 py-4 text-right">R$ 385,50</td><td class="px-5 py-4 text-right">R$ 0,00</td><td class="px-5 py-4 text-right">R$ 701,16</td><td class="px-5 py-4 text-right font-bold">R$ 1.086,66</td></tr><tr class="border-b border-border-color"><td class="px-5 py-4">MAR / 2026</td><td class="px-5 py-4 text-right">R$ 218,50</td><td class="px-5 py-4 text-right">R$ 328,20</td><td class="px-5 py-4 text-right">R$ 706,80</td><td class="px-5 py-4 text-right font-bold">R$ 1.253,50</td></tr><tr class="border-b border-border-color"><td class="px-5 py-4">ABR / 2026</td><td class="px-5 py-4 text-right">R$ 410,00</td><td class="px-5 py-4 text-right">R$ 0,00</td><td class="px-5 py-4 text-right">R$ 711,44</td><td class="px-5 py-4 text-right font-bold">R$ 1.121,44</td></tr><tr class="border-b border-border-color"><td class="px-5 py-4">MAI / 2026</td><td class="px-5 py-4 text-right">R$ 460,00</td><td class="px-5 py-4 text-right">R$ 145,50</td><td class="px-5 py-4 text-right">R$ 719,80</td><td class="px-5 py-4 text-right font-bold">R$ 1.325,30</td></tr><tr><td class="px-5 py-4">JUN / 2026</td><td class="px-5 py-4 text-right">R$ 316,00</td><td class="px-5 py-4 text-right">R$ 204,36</td><td class="px-5 py-4 text-right">R$ 728,00</td><td class="px-5 py-4 text-right font-bold">R$ 1.248,36</td></tr></tbody></table></div>
+      <div class="mt-4 flex min-h-32 items-center justify-center border border-dashed border-border-color bg-bg-secondary px-6 text-center"><p class="font-heading text-[10px] tracking-[0.18em] text-text-dim">GRÁFICO — PROVENTOS MENSAIS / EM BREVE</p></div>
+    </section>
+  </main>
+  <footer class="mt-12 border-t border-border-color px-5 py-7 sm:px-8 lg:px-12"><div class="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-3 font-heading text-[9px] tracking-[0.14em] text-text-dim"><p>© 2026 MAD — MEUS ATIVOS DIGITAIS</p><p>DADOS DEMONSTRATIVOS / NÃO REPRESENTAM RECOMENDAÇÃO DE INVESTIMENTO</p></div></footer>
+  <div id="action-feedback" class="sr-only" aria-live="polite"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
